@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鱼塘赶鹭阵 · R1 标注图</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;background:#092d2d;color:#fff4cd;margin:2vw auto;width:min(96vw,1280px)}
+a{color:#8de8cb}button{font:inherit;color:#07382f;background:#ffd288;border:0;border-radius:9px;padding:6px 16px;cursor:pointer}
+section{margin:1em auto 3em;max-width:100%}figure{margin:0;position:relative}img{display:block;width:100%}
+i{position:absolute;box-sizing:border-box;border:2px solid #ffe32b;box-shadow:0 0 0 1px #1e1f12;pointer-events:none;border-radius:7px}
+i b{position:absolute;left:0;bottom:-10px;font:700 15px/22px system-ui;color:#000;background:#ffeb69;border:1px solid #16352c;border-radius:50%;width:23px;text-align:center}
+i.low b{bottom:auto;top:-12px}body.plain i{display:none}p{color:#c2e9d8}
+</style>
+<h1>苇风八汀　·　R1 标注图</h1>
+<p>对照原始 PNG 查看屏幕，不要求动画相位逐像素相同。图上数字按下方说明检查。窄屏自动缩图，点原图链接按像素查看。</p>
+<button onclick="document.body.classList.toggle('plain')">显示或隐藏标注框</button><main></main>
+<script>
+const boxes=[[21,0,61,10.8],[1,13,21,12],[17,29,13,23],[41,47,15,24],[62,20,14,25],[81,21,18,39],[36,72,28,7],[1,81,39,18],[40,82,35,16],[78,82,21,16]];
+for(const [w,after] of [[1280,0],[1280,1],[960,0],[960,1]]){
+ const name=after?'tally-'+w+'-check.png':'ready-'+w+'.png';
+ const sec=document.createElement('section');sec.style.width=w+'px';
+ const title=(after?'一铃无扇的首波小结':'零输入开局')+'　'+w+' × '+w*9/16;
+ sec.innerHTML='<h2>'+title+'</h2><figure><img alt="'+title+'" src="'+name+'"></figure><p>① 顶栏四项　② 目标与来鹭　③ 西汀　④ 中洲窄口　⑤ 东滩　⑥ 育苗塘　⑦ 逐波漏数　⑧ 工具成本　⑨ 操作和反馈　⑩ 主操作</p><strong>'+(after?'第 1 波，余苗 9，余苇 2，已响 2/2。西汀有铃，退 6 漏 10，下一波可点。':'第 1 波，鱼苗 19，芦苇 6，已响 0/0。三个空位仅中洲橙色，16 只将至。')+'</strong>　<a href="'+name+'">原图</a>';
+ for(const [i,[x,y,xw,yh]] of boxes.entries()){
+  const mark=document.createElement('i');if(y>70)mark.className='low';
+  Object.assign(mark.style,{left:x+'%',top:y+'%',width:xw+'%',height:yh+'%'});
+  mark.innerHTML='<b>'+(i+1)+'</b>';sec.querySelector('figure').append(mark)
+ }
+ document.querySelector('main').append(sec)
+}
+</script></html>

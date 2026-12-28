@@ -1,0 +1,39 @@
+{
+  "runner": "Node.js 24.22.2",
+  "scope": "Isolated copy with an intentionally wrong expectation",
+  "first": {
+    "exit": 0,
+    "all": true,
+    "tests": 14,
+    "failed": [],
+    "consoleEqualsReport": true
+  },
+  "negative": {
+    "exit": 1,
+    "all": false,
+    "tests": 14,
+    "failed": [
+      {
+        "req": "R3",
+        "id": "T2",
+        "pass": false,
+        "args": [
+          15,
+          2,
+          3,
+          1
+        ],
+        "expected": 7,
+        "actual": 6
+      }
+    ],
+    "consoleEqualsReport": true
+  },
+  "restored": {
+    "exit": 0,
+    "all": true,
+    "tests": 14,
+    "failed": [],
+    "consoleEqualsReport": true
+  }
+}

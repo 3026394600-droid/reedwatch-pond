@@ -1,0 +1,4 @@
+﻿id,原始需求,前置条件,具体动作,期望状态,证据文件,通过条件,分值
+R1,读屏输入与反馈,Chrome 开启 WebGL 2 且载入参考版,在 960×540 和 1280×720 分别按 PLAY 第一步检查开局与一铃无扇小结并点场外,顶栏四项明确且场外无操作效果／窄口可见／首波两响退六漏十余九／结算控件可达,evidence/map.html 与 evidence/mobile-wind.png 及 PLAY.md,两个规定尺寸的所有标注框均清楚无遮挡且提示和确数正确,25
+R2,八波守塘,每条路线从重开起步且不借风,按 PLAY 重放胜负和四波路线再做拆换暂停借风和额外点击,险胜一尾得 1160／空阵第二波失败／两条终局各一次／重开 19 尾 6 捆／窗口只生效一次,report.json 的 R2 与 traces.json 及 evidence/end-1280-win.png 和 evidence/end-960-loss.png,各行逐列和每次扣苗时机相等且界面操作复测全部通过,50
+R3,本波漏进鱼塘鹭数,保留 examples.json 的原四组输入,运行 node verify.cjs 并按 PLAY 的 T4 T2 T1 T3 顺序实玩且在副本将 T2 期望改 7 再还原,T1 到 T4 为 0／6／0／10 且错误副本报 T2 实际 6 退出 1,report.json 的 R3 与 evidence/test-log.json,正式游戏和函数结果一致且副本准确报错并在还原后通过,25

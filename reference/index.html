@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>鱼塘赶鹭阵 · REEDWATCH</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" aria-label="鱼塘赶鹭阵">
+<header>
+<div class="brand"><canvas id="emblem" width="94" height="82" aria-hidden="true"></canvas><div><h1>鱼塘赶鹭阵</h1><small>R E E D W A T C H</small></div></div>
+<div class="stats">
+<div class="stat"><span>波次</span><b id="round">01</b><em>/ 08</em></div>
+<div class="stat"><svg viewBox="0 0 42 32"><path d="M10 15C17 3 31 4 39 16 29 29 17 26 10 17L1 26 4 16 1 6ZM25 10Q18 2 15 3L17 11M20 23L15 28 24 25" fill="#ff9a59"/><circle cx="31" cy="14" r="2" fill="#183c3c"/></svg><span>鱼苗</span><b id="fish">19</b></div>
+<div class="stat"><svg viewBox="0 0 42 40"><path d="M9 35L21 8M16 35L29 4M23 36L34 12" stroke="#ecc76c" stroke-width="5" stroke-linecap="round"/><path d="M10 22L26 29" stroke="#ef8550" stroke-width="6"/></svg><span>芦苇捆</span><b id="reeds">6</b></div>
+<div class="stat"><svg viewBox="0 0 34 39"><path d="M4 30Q7 28 8 16Q8 6 17 6Q26 6 26 16Q27 28 30 30Z" fill="#f8c46e"/><circle cx="17" cy="7" r="4" fill="#ef9e46"/><path d="M3 30H31M14 34H20" stroke="#ef9e46" stroke-width="4" stroke-linecap="round"/></svg><span>本波铃响</span><b id="chimes">0</b><em id="goal"></em></div>
+</div>
+<div class="tools">
+<button id="speed" title="切换速度 X" aria-label="切换速度">1×</button>
+<button id="audio" title="音效" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M4 11H8L14 5V23L8 17H4Z" fill="currentColor" stroke="none"/><path d="M18 10Q22 14 18 18M21 6Q29 14 21 22" class="sound"/><path d="M3 3L25 25" class="mute"/></svg></button>
+<button id="pause" title="暂停 P" aria-label="暂停或继续"><svg viewBox="0 0 28 28"><path d="M10 6V22M18 6V22" stroke-width="4.5"/></svg></button>
+<button id="help" title="规则 H" aria-label="玩法说明">?</button>
+</div>
+</header>
+<section id="board" aria-label="浅滩战场">
+<div id="water"></div>
+<div class="forecast"><div><span class="diamond">◆</span><strong id="message">布下第一座铜铃</strong></div><small id="weather">保住鱼苗，守完八波</small></div>
+<div class="nursery"><span>育苗塘</span><small id="atRisk">守住东岸</small></div>
+
+<div id="progress" hidden><i></i><b></b><span>借风区</span></div>
+<div id="reserve" aria-hidden="true"></div>
+<div id="padKeys" aria-label="键盘布防">
+<button data-pad="0">西汀 A</button><button data-pad="1">中洲 B</button><button data-pad="2">东滩 C</button>
+</div>
+<div class="track" id="track" aria-label="逐波结果"></div>
+</section>
+<footer>
+<div class="cards">
+<button class="card" id="bell" aria-pressed="true"><canvas width="144" height="132"></canvas><span><strong>铜铃</strong><span>4 捆 · 响 2 次</span></span><kbd>B</kbd></button>
+<button class="card" id="fan" aria-pressed="false"><canvas width="144" height="132"></canvas><span><strong>蒲扇架</strong><span>2 捆 · 挡 1 拍</span></span><kbd>F</kbd></button>
+</div>
+<div class="analysis"><div id="readout">选好设施，点浅滩搭建</div><div class="notice" role="status" aria-live="polite" id="notice"></div><div id="subline">窄口置扇挡两拍，每响惊退三只鹭。</div></div>
+<div class="advance"><button id="undo" title="撤销一次 Z" aria-label="撤销上步"><svg viewBox="0 0 32 32"><path d="M14 5L5 13L14 21M6 13H20C30 13 30 27 20 27H15"/></svg><span>撤销</span></button><button id="go">开始守塘</button></div>
+</footer>
+<div id="overlay" hidden>
+<section id="how" role="dialog" aria-modal="true" aria-labelledby="howTitle" hidden>
+<div class="eyebrow">REEDWATCH　/　守塘手记</div><h2 id="howTitle">别让白鹭叼走鱼苗</h2>
+<div class="howgrid">
+<article><b>一　先听铃</b><p>先选铜铃，再点浅滩放置。每座花 4 捆，提供 2 响。每响惊退 3 只鹭。</p></article>
+<article><b>二　再布扇</b><p>蒲扇架花 2 捆，多挡 1 拍。在橙色窄口挡 2 拍。只有扇、没有铃，不能赶鹭。</p></article>
+<article><b>三　抓住风</b><p>有铃也有扇时，看进度针进入金色区域，点「借风」或按 F 多赚 1 响。每波一次。</p></article>
+<article><b>四　留好苗</b><p>每只漏鹭带走 1 尾苗。设施随涨水拆除，余苇最多带 3 捆。八波后至少留 1 尾。</p></article>
+</div>
+<p class="legend">再次点相同设施可拆回。选另一种点原位可替换。窄口每波都会移动。</p>
+<p class="keys">B 铃　F 扇或借风　1 / 2 / 3 浅滩　Z 撤销　空格 开波或继续　P 暂停　X 变速　R 重开</p>
+<div class="actions"><button class="resume">知道了</button></div>
+</section>
+<section id="break" role="dialog" aria-modal="true" aria-label="暂停" hidden>
+<div class="eyebrow">REEDWATCH　/　歇一会儿</div><h2>已暂停</h2><p>水面和白鹭都会等你回来。</p>
+<div class="actions"><button class="reset secondary">重新开始</button><button class="resume">继续游戏</button></div>
+</section>
+<section id="end" role="dialog" aria-modal="true" aria-labelledby="finish" hidden>
+<div class="eyebrow" id="verdict"></div><h2 id="finish"></h2><p id="record"></p>
+<div class="ledger" id="ledger"></div>
+<p class="legend" id="tips"></p>
+<div class="actions"><button id="detail" class="secondary">逐波记录</button><button class="reset">再守一局</button></div>
+</section>
+</div>
+</main>
+<noscript>请启用 JavaScript 后刷新。</noscript>
+<script src="../engine/phaser-3.90.0.min.js"></script>
+<script src="level.js"></script>
+<script src="rules.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

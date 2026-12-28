@@ -1,0 +1,6 @@
+[
+  {"id":"T1","args":[12,2,3,2],"expected":0},
+  {"id":"T2","args":[15,2,3,1],"expected":6},
+  {"id":"T3","args":[9,2,3,1],"expected":0},
+  {"id":"T4","args":[16,2,3,0],"expected":10}
+]

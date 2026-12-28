@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>鱼塘赶鹭阵 · 起始工程</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;background:#102e31;color:#ecf9db;margin:0}
+main{width:min(96vw,960px);margin:1.2vh auto}h1{font-size:clamp(20px,3vw,30px);margin:0}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}p{margin:.4em 0}small{color:#b7dbcf}
+#stage{width:100%;aspect-ratio:960/286}canvas{display:block;width:100%!important;height:auto!important}
+button{border-radius:10px;border:1px solid #ffde97;background:#28534c;padding:8px 14px;color:#ffedbc;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffdd93;color:#413212}nav{margin-top:12px}
+#echo{color:#fbcc77}kbd,code{color:#ffe297}
+</style>
+<main>
+<header><h1>鱼塘赶鹭阵　<small>起始工程</small></h1><span id="stats">正在绘制地形</span></header>
+<p>八波守塘练习。选设施后点浅滩，再按「试算」。起始版只提供布防输入和题目数据。</p>
+<div id="stage"></div>
+<nav><button id="bell" aria-pressed="true">B　铜铃</button><button id="fan" aria-pressed="false">F　蒲扇架</button><button id="trial">空格　试算</button><button id="wave">N　换预览波次</button><button id="reset">R　重置</button></nav>
+<p id="echo" role="status">按数字 1、2、3 也可以选浅滩。</p>
+<small>在 <code>solution.js</code> 补全 <code>escapeCount</code>。更改 <code>level.js</code> 可调整波次、路径、窄口和设施。完整任务见根目录 TASK.md。</small>
+</main>
+<script src="../engine/phaser-3.90.0.min.js"></script>
+<script src="level.js"></script>
+<script src="solution.js"></script>
+<script src="start.js"></script>
+</html>
